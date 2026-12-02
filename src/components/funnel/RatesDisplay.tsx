@@ -87,7 +87,8 @@ function RateRow({ rate, index }: { rate: RateData; index: number }) {
       transition={{ delay: 0.08 + index * 0.06 }}
       className="group bg-white rounded-xl border border-gray-200 px-5 py-4"
     >
-      <div className="grid grid-cols-4 gap-4 items-start">
+      {/* Desktop: single row */}
+      <div className="hidden sm:grid grid-cols-4 gap-4 items-start">
         <div>
           <p className="text-lg font-black text-[#1E3569] leading-tight">
             {rate.interestRate.toFixed(2)}% / {rate.apr.toFixed(2)}%
@@ -115,11 +116,38 @@ function RateRow({ rate, index }: { rate: RateData; index: number }) {
           <motion.button
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity sm:duration-200 px-4 py-2 bg-[#EA2523] hover:bg-[#C41E1C] text-white text-xs font-bold rounded-lg whitespace-nowrap"
+            className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 px-4 py-2 bg-[#EA2523] hover:bg-[#C41E1C] text-white text-xs font-bold rounded-lg whitespace-nowrap"
           >
             Apply Now
           </motion.button>
         </div>
+      </div>
+
+      {/* Mobile: card layout */}
+      <div className="sm:hidden">
+        <p className="text-lg font-black text-[#1E3569] leading-tight mb-3">
+          {rate.interestRate.toFixed(2)}% / {rate.apr.toFixed(2)}%
+        </p>
+        <div className="grid grid-cols-3 gap-3 mb-3">
+          <div>
+            <p className="text-xs text-gray-400">Loan amount</p>
+            <p className="text-sm text-[#1E3569] mt-0.5">{fmtCurrency(rate.loanAmount)}</p>
+          </div>
+          <div>
+            <p className="text-xs text-gray-400">Est. payment</p>
+            <p className="text-sm text-[#1E3569] mt-0.5">{fmtCurrency(rate.monthlyPayment)}/mo</p>
+          </div>
+          <div>
+            <p className="text-xs text-gray-400">Term</p>
+            <p className="text-sm text-[#1E3569] mt-0.5">{rate.label}</p>
+          </div>
+        </div>
+        <motion.button
+          whileTap={{ scale: 0.97 }}
+          className="w-full py-2.5 bg-[#EA2523] hover:bg-[#C41E1C] text-white text-sm font-bold rounded-xl transition-colors"
+        >
+          Apply Now
+        </motion.button>
       </div>
     </motion.div>
   );
