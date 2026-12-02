@@ -85,7 +85,7 @@ function RateRow({ rate, index }: { rate: RateData; index: number }) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.08 + index * 0.06 }}
-      className="bg-white rounded-xl border border-gray-200 px-5 py-4"
+      className="group bg-white rounded-xl border border-gray-200 px-5 py-4"
     >
       <div className="grid grid-cols-4 gap-4 items-start">
         <div>
@@ -107,9 +107,18 @@ function RateRow({ rate, index }: { rate: RateData; index: number }) {
           </p>
           <p className="text-xs text-gray-400 mt-0.5">Est. payment</p>
         </div>
-        <div>
-          <p className="text-base text-[#1E3569] leading-tight">{rate.label}</p>
-          <p className="text-xs text-gray-400 mt-0.5">Term</p>
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="text-base text-[#1E3569] leading-tight">{rate.label}</p>
+            <p className="text-xs text-gray-400 mt-0.5">Term</p>
+          </div>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity sm:duration-200 px-4 py-2 bg-[#EA2523] hover:bg-[#C41E1C] text-white text-xs font-bold rounded-lg whitespace-nowrap"
+          >
+            Apply Now
+          </motion.button>
         </div>
       </div>
     </motion.div>
